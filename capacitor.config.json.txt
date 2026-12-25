@@ -1,0 +1,7 @@
+{
+  "appId": "by.karmashki.app",
+  "appName": "Кармашки",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
+

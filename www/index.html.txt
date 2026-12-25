@@ -1,0 +1,1744 @@
+h<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Кармашки — Учёт личных финансов</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f8ff;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.055'%3E%3Crect x='14' y='16' width='22' height='17' rx='5' fill='%231D4ED8'/%3E%3Cpath d='M14 21.5C14 18.4624 16.4624 16 19.5 16H30.5C33.5376 16 36 18.4624 36 21.5V22.5C36 23.6046 35.1046 24.5 34 24.5H16C14.8954 24.5 14 23.6046 14 22.5V21.5Z' fill='%233B82F6'/%3E%3Cpath d='M19.5 28H25.5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='28' r='2' fill='%23ffffff'/%3E%3Cg transform='translate(60,60)'%3E%3Crect x='14' y='16' width='22' height='17' rx='5' fill='%231D4ED8'/%3E%3Cpath d='M14 21.5C14 18.4624 16.4624 16 19.5 16H30.5C33.5376 16 36 18.4624 36 21.5V22.5C36 23.6046 35.1046 24.5 34 24.5H16C14.8954 24.5 14 23.6046 14 22.5V21.5Z' fill='%233B82F6'/%3E%3Cpath d='M19.5 28H25.5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='28' r='2' fill='%23ffffff'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 120px 120px;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Гарантированное отображение только одной активной страницы */
+    .page-section {
+      display: none;
+    }
+    .page-section.is-active {
+      display: block;
+      animation: pageFadeIn 0.18s ease-out;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
+
+  <!-- Боковая навигация (Десктоп) — Сине-белая палитра -->
+  <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-blue-700 text-white shadow-lg z-20">
+    <div class="flex items-center gap-3 px-6 h-16 border-b border-blue-600/80">
+      <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-blue-700 shadow-sm shrink-0">
+        <!-- Векторный логотип Кармашки -->
+        <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="6" width="22" height="17" rx="5" fill="#1D4ED8"/>
+          <path d="M3 11.5C3 8.46243 5.46243 6 8.5 6H19.5C22.5376 6 25 8.46243 25 11.5V12.5C25 13.6046 24.1046 14.5 23 14.5H5C3.89543 14.5 3 13.6046 3 12.5V11.5Z" fill="#3B82F6"/>
+          <path d="M8.5 18H14.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="18" r="2" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <span class="font-bold text-xl tracking-tight text-white block leading-none">Кармашки</span>
+        <span class="text-[11px] text-blue-200 font-medium">Умный бюджет</span>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-1.5" id="desktop-nav">
+      <a href="#overview" data-page="overview" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer">
+        <span class="text-lg pointer-events-none">📊</span>
+        <span class="pointer-events-none">Обзор</span>
+      </a>
+      <a href="#pockets" data-page="pockets" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer">
+        <span class="text-lg pointer-events-none">👛</span>
+        <span class="pointer-events-none">Кармашки</span>
+      </a>
+      <a href="#transactions" data-page="transactions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer">
+        <span class="text-lg pointer-events-none">💸</span>
+        <span class="pointer-events-none">Операции</span>
+      </a>
+      <a href="#settings" data-page="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer">
+        <span class="text-lg pointer-events-none">⚙️</span>
+        <span class="pointer-events-none">Настройки</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-blue-600/80 space-y-2">
+      <button type="button" data-action="open-tx-modal" class="w-full py-2.5 px-4 bg-white hover:bg-blue-50 text-blue-700 font-semibold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-lg leading-none pointer-events-none">+</span>
+        <span class="pointer-events-none">Новая операция</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Мобильная верхняя шапка — Сине-белая палитра -->
+  <header class="md:hidden sticky top-0 z-20 bg-blue-700 text-white shadow-sm px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-blue-700 shadow-xs shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="6" width="22" height="17" rx="5" fill="#1D4ED8"/>
+          <path d="M3 11.5C3 8.46243 5.46243 6 8.5 6H19.5C22.5376 6 25 8.46243 25 11.5V12.5C25 13.6046 24.1046 14.5 23 14.5H5C3.89543 14.5 3 13.6046 3 12.5V11.5Z" fill="#3B82F6"/>
+          <path d="M8.5 18H14.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="18" r="2" fill="white"/>
+        </svg>
+      </div>
+      <span class="font-bold text-lg text-white tracking-tight">Кармашки</span>
+    </div>
+    <button type="button" data-action="open-tx-modal" class="px-3 py-1.5 bg-white text-blue-700 text-xs font-semibold rounded-lg shadow-xs active:scale-95 transition cursor-pointer">
+      + Операция
+    </button>
+  </header>
+
+  <!-- Основной контент (отдельные страницы) -->
+  <main class="flex-1 md:pl-64">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+
+      <!-- Страница 1: ОБЗОР -->
+      <section id="page-overview" class="page-section is-active space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Обзор финансов</h1>
+            <p class="text-sm text-slate-500" id="current-month-label">Текущий месяц</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="open-converter-modal" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-sm font-medium rounded-xl shadow-2xs transition cursor-pointer">
+              <span class="pointer-events-none">💱</span>
+              <span class="pointer-events-none">Конвертер</span>
+            </button>
+            <button type="button" data-action="open-tx-modal" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl shadow-sm transition cursor-pointer">
+              <span class="pointer-events-none">+</span>
+              <span class="pointer-events-none">Добавить операцию</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Карточки статистики -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white/95 backdrop-blur-xs p-5 rounded-2xl border border-blue-100 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 text-sm font-medium mb-2">
+              <span>Общий остаток</span>
+              <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">💰</span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-bold text-slate-900" id="stat-balance">0 BYN</div>
+            <p class="text-xs text-slate-400 mt-1" id="stat-balance-alt">Все доходы минус все расходы</p>
+          </div>
+
+          <div class="bg-white/95 backdrop-blur-xs p-5 rounded-2xl border border-blue-100 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 text-sm font-medium mb-2">
+              <span>Расходы за месяц</span>
+              <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">📉</span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-bold text-rose-600" id="stat-month-expense">0 BYN</div>
+            <p class="text-xs text-slate-400 mt-1" id="stat-budget-summary">Из общего лимита кармашков</p>
+          </div>
+
+          <div class="bg-white/95 backdrop-blur-xs p-5 rounded-2xl border border-blue-100 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 text-sm font-medium mb-2">
+              <span>Доходы за месяц</span>
+              <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">📈</span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-bold text-emerald-600" id="stat-month-income">0 BYN</div>
+            <p class="text-xs text-slate-400 mt-1">Поступления в текущем месяце</p>
+          </div>
+        </div>
+
+        <!-- Прогресс бюджетов и последние операции -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <!-- Прогресс кармашков -->
+          <div class="lg:col-span-3 bg-white/95 backdrop-blur-xs p-5 sm:p-6 rounded-2xl border border-blue-100 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-semibold text-slate-900">Бюджет по кармашкам</h2>
+              <a href="#pockets" data-page="pockets" class="text-xs font-medium text-blue-600 hover:text-blue-700 cursor-pointer">Все кармашки →</a>
+            </div>
+            <div id="overview-pockets-list" class="space-y-4"></div>
+          </div>
+
+          <!-- Последние операции -->
+          <div class="lg:col-span-2 bg-white/95 backdrop-blur-xs p-5 sm:p-6 rounded-2xl border border-blue-100 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-semibold text-slate-900">Последние операции</h2>
+              <a href="#transactions" data-page="transactions" class="text-xs font-medium text-blue-600 hover:text-blue-700 cursor-pointer">Все →</a>
+            </div>
+            <div id="overview-recent-tx" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Страница 2: КАРМАШКИ -->
+      <section id="page-pockets" class="page-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Кармашки-бюджеты</h1>
+            <p class="text-sm text-slate-500">Распределите лимиты на месяц и следите за остатком</p>
+          </div>
+          <button type="button" data-action="open-pocket-modal" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl shadow-sm transition cursor-pointer">
+            <span class="pointer-events-none">+</span>
+            <span class="pointer-events-none">Новый кармашек</span>
+          </button>
+        </div>
+
+        <div id="pockets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Страница 3: ОПЕРАЦИИ -->
+      <section id="page-transactions" class="page-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">История операций</h1>
+            <p class="text-sm text-slate-500">Все ваши доходы и расходы</p>
+          </div>
+          <button type="button" data-action="open-tx-modal" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl shadow-sm transition cursor-pointer">
+            <span class="pointer-events-none">+</span>
+            <span class="pointer-events-none">Добавить операцию</span>
+          </button>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="bg-white/95 backdrop-blur-xs p-4 rounded-2xl border border-blue-100 shadow-sm flex flex-col sm:flex-row gap-3">
+          <div class="flex rounded-xl bg-blue-50/80 p-1 text-xs font-medium">
+            <button type="button" data-action="set-tx-filter" data-filter="all" id="filter-all" class="filter-tab flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-blue-600 text-white shadow-xs cursor-pointer">Все</button>
+            <button type="button" data-action="set-tx-filter" data-filter="expense" id="filter-expense" class="filter-tab flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-slate-600 cursor-pointer">Расходы</button>
+            <button type="button" data-action="set-tx-filter" data-filter="income" id="filter-income" class="filter-tab flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-slate-600 cursor-pointer">Доходы</button>
+          </div>
+
+          <select id="filter-pocket" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:border-blue-500">
+            <option value="all">Все кармашки</option>
+          </select>
+
+          <input type="text" id="filter-search" placeholder="Поиск по заметке..." class="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <div class="bg-white/95 backdrop-blur-xs rounded-2xl border border-blue-100 shadow-sm overflow-hidden">
+          <div id="transactions-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- Страница 4: НАСТРОЙКИ -->
+      <section id="page-settings" class="page-section space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Настройки и курсы валют</h1>
+          <p class="text-sm text-slate-500">Управление основной валютой, актуальными курсами и данными</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Блок 1: Основная валюта и пересчёт -->
+          <div class="bg-white/95 backdrop-blur-xs p-6 rounded-2xl border border-blue-100 shadow-sm space-y-5">
+            <div>
+              <label for="settings-currency" class="block text-sm font-semibold text-slate-900 mb-1">Основная валюта бюджета</label>
+              <p class="text-xs text-slate-500 mb-3">При смене валюты все суммы, лимиты и операции автоматически пересчитаются по текущему курсу</p>
+              <select id="settings-currency" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-blue-500">
+                <option value="BYN">BYN — Белорусский рубль</option>
+                <option value="USD">USD — Доллар США</option>
+                <option value="EUR">EUR — Евро</option>
+                <option value="RUB">RUB — Российский рубль</option>
+              </select>
+            </div>
+
+            <!-- Встроенный калькулятор конвертера -->
+            <div class="pt-4 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold text-slate-900">Быстрый конвертер валют</h3>
+                <span class="text-xs text-blue-600 font-medium">Калькулятор</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="flex rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+                  <input type="number" id="conv-amount" value="100" min="0" step="0.01" class="w-full px-3 py-2 bg-white text-sm font-semibold focus:outline-none" />
+                  <select id="conv-from" class="px-2.5 py-2 bg-slate-50 border-l border-slate-200 text-xs font-bold text-slate-700 focus:outline-none">
+                    <option value="USD" selected>USD</option>
+                    <option value="BYN">BYN</option>
+                    <option value="EUR">EUR</option>
+                    <option value="RUB">RUB</option>
+                  </select>
+                </div>
+                <div class="flex rounded-xl border border-blue-200 overflow-hidden bg-blue-50/50">
+                  <input type="text" id="conv-result" readonly value="0" class="w-full px-3 py-2 bg-transparent text-sm font-bold text-blue-700 focus:outline-none" />
+                  <select id="conv-to" class="px-2.5 py-2 bg-blue-50 border-l border-blue-200 text-xs font-bold text-blue-700 focus:outline-none">
+                    <option value="BYN" selected>BYN</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="RUB">RUB</option>
+                  </select>
+                </div>
+              </div>
+              <p id="conv-rate-hint" class="text-xs text-slate-400">1 USD = ... BYN</p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <h3 class="text-sm font-semibold text-slate-900 mb-1">Управление данными</h3>
+              <p class="text-xs text-slate-500 mb-4">Данные хранятся локально в сессии браузера. Банковские счета не подключены.</p>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" data-action="reset-demo" class="px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-medium rounded-xl transition cursor-pointer">
+                  Загрузить демо-данные
+                </button>
+                <button type="button" data-action="clear-all" class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-medium rounded-xl transition cursor-pointer">
+                  Очистить всё
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Блок 2: Актуальные курсы валют к BYN -->
+          <div class="bg-white/95 backdrop-blur-xs p-6 rounded-2xl border border-blue-100 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">Актуальные курсы валют</h3>
+                <p class="text-xs text-slate-500 mt-0.5" id="rates-status-text">Загрузка курсов...</p>
+              </div>
+              <button type="button" data-action="refresh-rates" id="btn-refresh-rates" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-2xs transition flex items-center gap-1.5 cursor-pointer shrink-0">
+                <span class="pointer-events-none">🔄</span>
+                <span class="pointer-events-none">Обновить</span>
+              </button>
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-blue-700">$</span>
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">1 USD (Доллар США)</div>
+                    <div class="text-[11px] text-slate-400">Курс в BYN</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" step="0.0001" min="0.0001" id="rate-input-USD" class="w-24 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-right focus:outline-none focus:border-blue-500" />
+                  <span class="text-xs font-medium text-slate-500">BYN</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-blue-700">€</span>
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">1 EUR (Евро)</div>
+                    <div class="text-[11px] text-slate-400">Курс в BYN</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" step="0.0001" min="0.0001" id="rate-input-EUR" class="w-24 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-right focus:outline-none focus:border-blue-500" />
+                  <span class="text-xs font-medium text-slate-500">BYN</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-blue-700">₽</span>
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">100 RUB (Рос. рубль)</div>
+                    <div class="text-[11px] text-slate-400">Курс за 100 ₽ в BYN</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" step="0.0001" min="0.0001" id="rate-input-RUB100" class="w-24 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-right focus:outline-none focus:border-blue-500" />
+                  <span class="text-xs font-medium text-slate-500">BYN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <p class="text-[11px] text-slate-400">Источник: API НБРБ / ExchangeRate-API</p>
+              <button type="button" data-action="save-manual-rates" class="px-3.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl transition cursor-pointer">
+                Сохранить ручные курсы
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Мобильная нижняя навигация — Сине-белая палитра -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-blue-700 text-white border-t border-blue-600 flex justify-around items-center h-16 z-20 px-2 shadow-lg" id="mobile-nav">
+    <a href="#overview" data-page="overview" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 mx-0.5 rounded-xl text-xs font-medium transition-colors cursor-pointer">
+      <span class="text-lg mb-0.5 pointer-events-none">📊</span>
+      <span class="pointer-events-none">Обзор</span>
+    </a>
+    <a href="#pockets" data-page="pockets" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 mx-0.5 rounded-xl text-xs font-medium transition-colors cursor-pointer">
+      <span class="text-lg mb-0.5 pointer-events-none">👛</span>
+      <span class="pointer-events-none">Кармашки</span>
+    </a>
+    <a href="#transactions" data-page="transactions" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 mx-0.5 rounded-xl text-xs font-medium transition-colors cursor-pointer">
+      <span class="text-lg mb-0.5 pointer-events-none">💸</span>
+      <span class="pointer-events-none">Операции</span>
+    </a>
+    <a href="#settings" data-page="settings" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 mx-0.5 rounded-xl text-xs font-medium transition-colors cursor-pointer">
+      <span class="text-lg mb-0.5 pointer-events-none">⚙️</span>
+      <span class="pointer-events-none">Настройки</span>
+    </a>
+  </nav>
+
+  <!-- Модальное окно: Быстрый конвертер валют -->
+  <div id="converter-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 border border-blue-100">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">💱</span>
+          <h3 class="text-lg font-bold text-slate-900">Конвертер валют</h3>
+        </div>
+        <button type="button" data-action="close-converter-modal" class="text-slate-400 hover:text-slate-600 text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">У меня есть</label>
+          <div class="flex rounded-xl border border-slate-200 overflow-hidden">
+            <input type="number" id="modal-conv-amount" value="100" min="0" step="0.01" class="w-full px-3.5 py-2.5 text-base font-bold text-slate-900 focus:outline-none" />
+            <select id="modal-conv-from" class="px-3 py-2.5 bg-slate-50 border-l border-slate-200 text-sm font-bold text-slate-700 focus:outline-none">
+              <option value="USD" selected>USD ($)</option>
+              <option value="BYN">BYN</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="RUB">RUB (₽)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <button type="button" data-action="swap-modal-conv" class="px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-lg transition cursor-pointer">
+            ⇅ Поменять местами
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Получится</label>
+          <div class="flex rounded-xl border border-blue-200 bg-blue-50/60 overflow-hidden">
+            <input type="text" id="modal-conv-result" readonly value="0" class="w-full px-3.5 py-2.5 bg-transparent text-base font-bold text-blue-700 focus:outline-none" />
+            <select id="modal-conv-to" class="px-3 py-2.5 bg-blue-50 border-l border-blue-200 text-sm font-bold text-blue-700 focus:outline-none">
+              <option value="BYN" selected>BYN</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="RUB">RUB (₽)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+          <span id="modal-conv-rate-info">Курс загружается...</span>
+          <button type="button" data-action="refresh-rates" class="text-blue-600 hover:underline font-medium cursor-pointer">Обновить курс</button>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" data-action="close-converter-modal" class="px-5 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-xl cursor-pointer">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Кармашек -->
+  <div id="pocket-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 border border-blue-100">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900" id="pocket-modal-title">Новый кармашек</h3>
+        <button type="button" data-action="close-pocket-modal" class="text-slate-400 hover:text-slate-600 text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div id="pocket-form-container" class="space-y-4">
+        <input type="hidden" id="pocket-id" />
+
+        <div>
+          <label for="pocket-name" class="block text-xs font-semibold text-slate-700 mb-1">Название</label>
+          <input type="text" id="pocket-name" placeholder="Например: Еда или Спорт" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <div>
+          <label for="pocket-limit" class="block text-xs font-semibold text-slate-700 mb-1" id="pocket-limit-label">Месячный лимит</label>
+          <input type="number" id="pocket-limit" min="1" step="0.01" placeholder="500" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <p id="pocket-error" class="hidden text-xs font-medium text-rose-600"></p>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="pocket-icon" class="block text-xs font-semibold text-slate-700 mb-1">Иконка</label>
+            <select id="pocket-icon" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-blue-500">
+              <option value="🍔">🍔 Еда</option>
+              <option value="🚌">🚌 Транспорт</option>
+              <option value="🎬">🎬 Развлечения</option>
+              <option value="🐷">🐷 Накопления</option>
+              <option value="🏠">🏠 Дом и быт</option>
+              <option value="💊">💊 Здоровье</option>
+              <option value="👕">👕 Одежда</option>
+              <option value="🎁">🎁 Подарки</option>
+              <option value="✈️">✈️ Путешествия</option>
+              <option value="💼">💼 Прочее</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pocket-color" class="block text-xs font-semibold text-slate-700 mb-1">Цвет</label>
+            <select id="pocket-color" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-blue-500">
+              <option value="blue">Синий</option>
+              <option value="sky">Небесный</option>
+              <option value="indigo">Глубокий синий</option>
+              <option value="emerald">Изумрудный</option>
+              <option value="cyan">Бирюзовый</option>
+              <option value="rose">Розовый</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-action="close-pocket-modal" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Отмена</button>
+          <button type="button" data-action="save-pocket" class="px-5 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-sm cursor-pointer">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Операция (с удобным выбором валюты платежа/дохода) -->
+  <div id="tx-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 border border-blue-100">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900" id="tx-modal-title">Новая операция</h3>
+        <button type="button" data-action="close-tx-modal" class="text-slate-400 hover:text-slate-600 text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div id="tx-form-container" class="space-y-4">
+        <input type="hidden" id="tx-id" />
+
+        <div class="grid grid-cols-2 gap-2 p-1 bg-blue-50 rounded-xl">
+          <button type="button" id="tx-type-expense" data-action="set-tx-type" data-type="expense" class="py-2 text-sm font-semibold rounded-lg bg-white text-rose-600 shadow-xs transition cursor-pointer">
+            Расход
+          </button>
+          <button type="button" id="tx-type-income" data-action="set-tx-type" data-type="income" class="py-2 text-sm font-semibold rounded-lg text-slate-600 transition cursor-pointer">
+            Доход
+          </button>
+        </div>
+        <input type="hidden" id="tx-type" value="expense" />
+
+        <!-- Быстрый выбор валюты в которой совершена операция -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="tx-amount" class="block text-xs font-semibold text-slate-700">Валюта и сумма операции</label>
+            <span class="text-[11px] text-slate-400" id="tx-currency-hint">Например, в поездке</span>
+          </div>
+
+          <!-- Таблетки выбора валюты -->
+          <div class="grid grid-cols-4 gap-1.5 p-1 bg-slate-100 rounded-xl mb-2" id="tx-currency-pills">
+            <button type="button" data-action="set-tx-currency" data-curr="BYN" class="tx-curr-pill py-1.5 text-xs font-bold rounded-lg transition cursor-pointer">BYN</button>
+            <button type="button" data-action="set-tx-currency" data-curr="USD" class="tx-curr-pill py-1.5 text-xs font-bold rounded-lg transition cursor-pointer">USD $</button>
+            <button type="button" data-action="set-tx-currency" data-curr="EUR" class="tx-curr-pill py-1.5 text-xs font-bold rounded-lg transition cursor-pointer">EUR €</button>
+            <button type="button" data-action="set-tx-currency" data-curr="RUB" class="tx-curr-pill py-1.5 text-xs font-bold rounded-lg transition cursor-pointer">RUB ₽</button>
+          </div>
+          <input type="hidden" id="tx-currency" value="BYN" />
+
+          <!-- Поле ввода суммы с бейджем выбранной валюты -->
+          <div class="flex items-center rounded-xl border border-slate-200 overflow-hidden focus-within:border-blue-500 bg-white">
+            <input type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" class="w-full px-3.5 py-2.5 text-base font-bold text-slate-900 focus:outline-none" />
+            <span id="tx-amount-curr-badge" class="px-3.5 py-2.5 bg-blue-50 text-blue-700 border-l border-blue-100 text-xs font-bold shrink-0">BYN</span>
+          </div>
+
+          <!-- Живой предпросмотр конвертации в основную валюту бюджета -->
+          <div id="tx-converted-box" class="hidden mt-2 p-2.5 rounded-xl bg-blue-50/80 border border-blue-100 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold text-blue-800" id="tx-converted-preview">В бюджет: 0 BYN</div>
+              <div class="text-[11px] text-blue-600/80" id="tx-converted-rate">Курс: 1 USD = ... BYN</div>
+            </div>
+            <span class="text-base">💱</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="tx-date" class="block text-xs font-semibold text-slate-700 mb-1">Дата</label>
+            <input type="date" id="tx-date" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div id="tx-pocket-wrapper">
+            <label for="tx-pocket" class="block text-xs font-semibold text-slate-700 mb-1">Кармашек</label>
+            <select id="tx-pocket" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:border-blue-500"></select>
+          </div>
+        </div>
+
+        <div>
+          <label for="tx-note" class="block text-xs font-semibold text-slate-700 mb-1">Заметка</label>
+          <input type="text" id="tx-note" placeholder="Например: Кофе в аэропорту или Обед" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <p id="tx-error" class="hidden text-xs font-medium text-rose-600"></p>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-action="close-tx-modal" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Отмена</button>
+          <button type="button" data-action="save-tx" class="px-5 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-sm cursor-pointer">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Подтверждение действия -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 border border-blue-100">
+      <h3 class="text-base font-bold text-slate-900">Подтверждение</h3>
+      <p id="confirm-message" class="text-sm text-slate-600"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-action="close-confirm" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Отмена</button>
+        <button type="button" data-action="confirm-ok" class="px-4 py-2 text-sm font-medium bg-rose-600 hover:bg-rose-700 text-white rounded-xl shadow-sm cursor-pointer">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'karmashki_finance_v3';
+      const VALID_PAGES = ['overview', 'pockets', 'transactions', 'settings'];
+      let state = null;
+      let currentPage = 'overview';
+      let currentFilterType = 'all';
+      let pendingConfirmAction = null;
+
+      // Базовые курсы к 1 BYN (сколько BYN стоит 1 единица валюты)
+      const DEFAULT_RATES_TO_BYN = {
+        BYN: 1,
+        USD: 3.0155,
+        EUR: 3.2220,
+        RUB: 0.036641
+      };
+
+      const COLOR_MAP = {
+        blue:    { bg: 'bg-blue-50',    text: 'text-blue-600',    bar: 'bg-blue-600' },
+        sky:     { bg: 'bg-sky-50',     text: 'text-sky-600',     bar: 'bg-sky-500' },
+        indigo:  { bg: 'bg-indigo-50',  text: 'text-indigo-600',  bar: 'bg-indigo-600' },
+        emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600', bar: 'bg-emerald-500' },
+        cyan:    { bg: 'bg-cyan-50',    text: 'text-cyan-600',    bar: 'bg-cyan-500' },
+        rose:    { bg: 'bg-rose-50',    text: 'text-rose-600',    bar: 'bg-rose-500' }
+      };
+
+      const safeStorage = (() => {
+        try {
+          const testKey = '__karmashki_test__';
+          window.localStorage.setItem(testKey, '1');
+          window.localStorage.removeItem(testKey);
+          return window.localStorage;
+        } catch (e) {
+          return null;
+        }
+      })();
+
+      function getCurrentMonthPrefix() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      // Чистое начальное состояние с нулями на балансе и без демо-операций
+      function getInitialCleanState() {
+        return {
+          currency: 'BYN',
+          ratesToBYN: { ...DEFAULT_RATES_TO_BYN },
+          ratesUpdatedAt: null,
+          ratesSource: 'Базовый курс',
+          pockets: [
+            { id: 'p1', name: 'Еда', limit: 650, icon: '🍔', color: 'blue' },
+            { id: 'p2', name: 'Транспорт', limit: 150, icon: '🚌', color: 'sky' },
+            { id: 'p3', name: 'Развлечения', limit: 300, icon: '🎬', color: 'indigo' },
+            { id: 'p4', name: 'Накопления', limit: 800, icon: '🐷', color: 'cyan' }
+          ],
+          transactions: []
+        };
+      }
+
+      // Опциональный демо-набор (если пользователь сам нажмёт «Загрузить демо-данные» в Настройках)
+      function getDemoState() {
+        const ym = getCurrentMonthPrefix();
+        return {
+          currency: 'BYN',
+          ratesToBYN: { ...DEFAULT_RATES_TO_BYN },
+          ratesUpdatedAt: null,
+          ratesSource: 'Базовый курс',
+          pockets: [
+            { id: 'p1', name: 'Еда', limit: 650, icon: '🍔', color: 'blue' },
+            { id: 'p2', name: 'Транспорт', limit: 150, icon: '🚌', color: 'sky' },
+            { id: 'p3', name: 'Развлечения', limit: 300, icon: '🎬', color: 'indigo' },
+            { id: 'p4', name: 'Накопления', limit: 800, icon: '🐷', color: 'cyan' }
+          ],
+          transactions: [
+            { id: 't1', type: 'income', amount: 2600, date: `${ym}-01`, pocketId: '', note: 'Основная зарплата' },
+            { id: 't2', type: 'expense', amount: 84.50, date: `${ym}-03`, pocketId: 'p1', note: 'Продукты на неделю' },
+            { id: 't3', type: 'expense', amount: 45.00, date: `${ym}-05`, pocketId: 'p2', note: 'Проездной и такси' },
+            { id: 't4', type: 'expense', amount: 500.00, date: `${ym}-06`, pocketId: 'p4', note: 'Перевод в копилку' },
+            { id: 't5', type: 'expense', amount: 112.00, date: `${ym}-10`, pocketId: 'p3', note: 'Кино и ужин с друзьями' },
+            { id: 't6', type: 'expense', amount: 63.20, date: `${ym}-14`, pocketId: 'p1', note: 'Кофе и обеды' },
+            { id: 't7', type: 'income', amount: 350.00, date: `${ym}-15`, pocketId: '', note: 'Подработка / фриланс' },
+            { id: 't8', type: 'expense', amount: 148.90, date: `${ym}-19`, pocketId: 'p1', note: 'Супермаркет' }
+          ]
+        };
+      }
+
+      function saveState(newState) {
+        if (newState) {
+          state = newState;
+        }
+        if (safeStorage) {
+          try {
+            safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+      }
+
+      function loadState() {
+        if (safeStorage) {
+          try {
+            const raw = safeStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.pockets) && Array.isArray(parsed.transactions)) {
+                return {
+                  currency: parsed.currency || 'BYN',
+                  ratesToBYN: { ...DEFAULT_RATES_TO_BYN, ...(parsed.ratesToBYN || {}) },
+                  ratesUpdatedAt: parsed.ratesUpdatedAt || null,
+                  ratesSource: parsed.ratesSource || 'Сохранённый курс',
+                  pockets: parsed.pockets,
+                  transactions: parsed.transactions
+                };
+              }
+            }
+          } catch (e) {}
+        }
+        const initial = getInitialCleanState();
+        saveState(initial);
+        return initial;
+      }
+
+      // --- КОНВЕРТАЦИЯ ВАЛЮТ И ЗАГРУЗКА АКТУАЛЬНЫХ КУРСОВ ---
+      function convertAmount(amount, fromCurr, toCurr) {
+        const val = Number(amount) || 0;
+        if (fromCurr === toCurr) return val;
+        const rates = state.ratesToBYN || DEFAULT_RATES_TO_BYN;
+        const fromRate = Number(rates[fromCurr]) || 1;
+        const toRate = Number(rates[toCurr]) || 1;
+        const amountInBYN = val * fromRate;
+        return amountInBYN / toRate;
+      }
+
+      function roundMoney(num) {
+        return Math.round((Number(num) || 0) * 100) / 100;
+      }
+
+      async function fetchLiveRates(silent = false) {
+        const statusEl = document.getElementById('rates-status-text');
+        const refreshBtn = document.getElementById('btn-refresh-rates');
+        if (!silent && statusEl) {
+          statusEl.textContent = 'Запрос актуального курса...';
+        }
+        if (refreshBtn) {
+          refreshBtn.disabled = true;
+          refreshBtn.classList.add('opacity-70');
+        }
+
+        let updated = false;
+
+        try {
+          const res = await fetch('https://api.nbrb.by/exrates/rates?periodicity=0');
+          if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) {
+              const newRates = { ...state.ratesToBYN, BYN: 1 };
+              list.forEach(item => {
+                if (item && item.Cur_Abbreviation && item.Cur_OfficialRate && item.Cur_Scale) {
+                  const abbr = item.Cur_Abbreviation;
+                  if (abbr === 'USD' || abbr === 'EUR' || abbr === 'RUB') {
+                    newRates[abbr] = item.Cur_OfficialRate / item.Cur_Scale;
+                  }
+                }
+              });
+              state.ratesToBYN = newRates;
+              state.ratesUpdatedAt = new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+              state.ratesSource = 'НБРБ (онлайн)';
+              updated = true;
+            }
+          }
+        } catch (e) {}
+
+        if (!updated) {
+          try {
+            const res = await fetch('https://open.er-api.com/v6/latest/BYN');
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.result === 'success' && data.rates) {
+                const newRates = { ...state.ratesToBYN, BYN: 1 };
+                ['USD', 'EUR', 'RUB'].forEach(code => {
+                  if (data.rates[code] && data.rates[code] > 0) {
+                    newRates[code] = 1 / data.rates[code];
+                  }
+                });
+                state.ratesToBYN = newRates;
+                state.ratesUpdatedAt = new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                state.ratesSource = 'ExchangeRate-API (онлайн)';
+                updated = true;
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.classList.remove('opacity-70');
+        }
+
+        if (updated) {
+          saveState();
+          renderAll();
+          updateTxConvertedPreview();
+        } else if (!silent && statusEl) {
+          statusEl.textContent = 'Не удалось подключиться к сети. Используется сохранённый курс.';
+        }
+      }
+
+      function syncRateInputsUI() {
+        const rates = state.ratesToBYN || DEFAULT_RATES_TO_BYN;
+        const usdEl = document.getElementById('rate-input-USD');
+        const eurEl = document.getElementById('rate-input-EUR');
+        const rubEl = document.getElementById('rate-input-RUB100');
+        const statusEl = document.getElementById('rates-status-text');
+
+        if (usdEl) usdEl.value = Number(rates.USD).toFixed(4);
+        if (eurEl) eurEl.value = Number(rates.EUR).toFixed(4);
+        if (rubEl) rubEl.value = (Number(rates.RUB) * 100).toFixed(4);
+
+        if (statusEl) {
+          statusEl.textContent = state.ratesUpdatedAt
+            ? `Обновлено: ${state.ratesUpdatedAt} · ${state.ratesSource}`
+            : `Источник: ${state.ratesSource}`;
+        }
+
+        updateSettingsConverter();
+        updateModalConverter();
+      }
+
+      function saveManualRates() {
+        const usd = parseFloat(document.getElementById('rate-input-USD').value);
+        const eur = parseFloat(document.getElementById('rate-input-EUR').value);
+        const rub100 = parseFloat(document.getElementById('rate-input-RUB100').value);
+
+        if (usd > 0) state.ratesToBYN.USD = usd;
+        if (eur > 0) state.ratesToBYN.EUR = eur;
+        if (rub100 > 0) state.ratesToBYN.RUB = rub100 / 100;
+        state.ratesToBYN.BYN = 1;
+        state.ratesUpdatedAt = new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        state.ratesSource = 'Задано вручную';
+
+        saveState();
+        renderAll();
+      }
+
+      function updateSettingsConverter() {
+        const amountEl = document.getElementById('conv-amount');
+        const fromEl = document.getElementById('conv-from');
+        const toEl = document.getElementById('conv-to');
+        const resEl = document.getElementById('conv-result');
+        const hintEl = document.getElementById('conv-rate-hint');
+        if (!amountEl || !fromEl || !toEl || !resEl) return;
+
+        const amt = parseFloat(amountEl.value) || 0;
+        const from = fromEl.value;
+        const to = toEl.value;
+        const converted = convertAmount(amt, from, to);
+        const unitRate = convertAmount(1, from, to);
+
+        resEl.value = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(converted);
+        if (hintEl) {
+          hintEl.textContent = `Курс: 1 ${from} = ${unitRate.toFixed(4)} ${to}`;
+        }
+      }
+
+      function updateModalConverter() {
+        const amountEl = document.getElementById('modal-conv-amount');
+        const fromEl = document.getElementById('modal-conv-from');
+        const toEl = document.getElementById('modal-conv-to');
+        const resEl = document.getElementById('modal-conv-result');
+        const infoEl = document.getElementById('modal-conv-rate-info');
+        if (!amountEl || !fromEl || !toEl || !resEl) return;
+
+        const amt = parseFloat(amountEl.value) || 0;
+        const from = fromEl.value;
+        const to = toEl.value;
+        const converted = convertAmount(amt, from, to);
+        const unitRate = convertAmount(1, from, to);
+
+        resEl.value = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(converted);
+        if (infoEl) {
+          infoEl.textContent = `1 ${from} = ${unitRate.toFixed(4)} ${to} (${state.ratesSource})`;
+        }
+      }
+
+      function openConverterModal() {
+        const modal = document.getElementById('converter-modal');
+        document.getElementById('modal-conv-to').value = state.currency;
+        document.getElementById('modal-conv-from').value = state.currency === 'USD' ? 'BYN' : 'USD';
+        updateModalConverter();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConverterModal() {
+        const modal = document.getElementById('converter-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function swapModalConverter() {
+        const fromEl = document.getElementById('modal-conv-from');
+        const toEl = document.getElementById('modal-conv-to');
+        const tmp = fromEl.value;
+        fromEl.value = toEl.value;
+        toEl.value = tmp;
+        updateModalConverter();
+      }
+
+      // Смена основной валюты с пересчётом всех сумм по курсу
+      function changeCurrency(newCurr) {
+        const oldCurr = state.currency;
+        if (!newCurr || newCurr === oldCurr) return;
+
+        state.pockets = state.pockets.map(p => ({
+          ...p,
+          limit: roundMoney(convertAmount(p.limit, oldCurr, newCurr))
+        }));
+
+        state.transactions = state.transactions.map(t => ({
+          ...t,
+          amount: roundMoney(convertAmount(t.amount, oldCurr, newCurr))
+        }));
+
+        state.currency = newCurr;
+        saveState();
+        renderAll();
+      }
+
+      // --- ПОДТВЕРЖДЕНИЯ ---
+      function askConfirm(message, callback) {
+        document.getElementById('confirm-message').textContent = message;
+        pendingConfirmAction = callback;
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        pendingConfirmAction = null;
+      }
+
+      // --- ФОРМАТИРОВАНИЕ ---
+      function formatMoney(amount, currencyOverride = null) {
+        const curr = currencyOverride || state.currency;
+        const num = Number(amount) || 0;
+        try {
+          return new Intl.NumberFormat('ru-RU', {
+            minimumFractionDigits: num % 1 === 0 ? 0 : 2,
+            maximumFractionDigits: 2
+          }).format(num) + ' ' + curr;
+        } catch (e) {
+          return num.toFixed(num % 1 === 0 ? 0 : 2) + ' ' + curr;
+        }
+      }
+
+      function formatDate(isoDate) {
+        if (!isoDate || typeof isoDate !== 'string') return '';
+        const parts = isoDate.split('-');
+        if (parts.length < 3) return isoDate;
+        const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+        const mIdx = parseInt(parts[1], 10) - 1;
+        return `${parseInt(parts[2], 10)} ${months[mIdx] || parts[1]}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getPocketById(id) {
+        return state.pockets.find(p => p.id === id);
+      }
+
+      function getPocketMonthSpent(pocketId) {
+        const ym = getCurrentMonthPrefix();
+        return state.transactions
+          .filter(t => t.type === 'expense' && t.pocketId === pocketId && String(t.date || '').startsWith(ym))
+          .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+      }
+
+      // --- РОУТИНГ ОТДЕЛЬНЫХ СТРАНИЦ ---
+      function switchPage(pageName, updateHash = true) {
+        const targetPage = VALID_PAGES.includes(pageName) ? pageName : 'overview';
+        currentPage = targetPage;
+
+        document.querySelectorAll('.page-section').forEach(el => {
+          el.classList.remove('is-active');
+          el.style.display = 'none';
+        });
+
+        const target = document.getElementById(`page-${targetPage}`);
+        if (target) {
+          target.classList.add('is-active');
+          target.style.display = 'block';
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.page === targetPage;
+          if (active) {
+            btn.classList.add('bg-white', 'text-blue-700', 'font-semibold', 'shadow-xs');
+            btn.classList.remove('text-blue-100', 'hover:bg-blue-600/80', 'hover:text-white');
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.classList.remove('bg-white', 'text-blue-700', 'font-semibold', 'shadow-xs');
+            btn.classList.add('text-blue-100', 'hover:bg-blue-600/80', 'hover:text-white');
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        if (updateHash && window.location.hash !== `#${targetPage}`) {
+          try {
+            window.history.replaceState(null, '', `#${targetPage}`);
+          } catch (e) {}
+        }
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        renderAll();
+      }
+
+      // --- ОТРИСОВКА ИНТЕРФЕЙСА ---
+      function renderAll() {
+        const now = new Date();
+        const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+        document.getElementById('current-month-label').textContent = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+        document.getElementById('settings-currency').value = state.currency;
+
+        renderOverview();
+        renderPockets();
+        renderTransactions();
+        syncRateInputsUI();
+      }
+
+      function renderOverview() {
+        const ym = getCurrentMonthPrefix();
+
+        const totalIncome = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const totalExpense = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const balance = totalIncome - totalExpense;
+
+        const monthExpense = state.transactions
+          .filter(t => t.type === 'expense' && String(t.date || '').startsWith(ym))
+          .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+        const monthIncome = state.transactions
+          .filter(t => t.type === 'income' && String(t.date || '').startsWith(ym))
+          .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+        const totalLimit = state.pockets.reduce((s, p) => s + (Number(p.limit) || 0), 0);
+
+        document.getElementById('stat-balance').textContent = formatMoney(balance);
+
+        const altCurrency = state.currency === 'USD' ? 'BYN' : 'USD';
+        const altBalance = convertAmount(balance, state.currency, altCurrency);
+        document.getElementById('stat-balance-alt').textContent = `≈ ${formatMoney(altBalance, altCurrency)} по текущему курсу`;
+
+        document.getElementById('stat-month-expense').textContent = formatMoney(monthExpense);
+        document.getElementById('stat-month-income').textContent = monthIncome > 0 ? '+' + formatMoney(monthIncome) : formatMoney(0);
+        document.getElementById('stat-budget-summary').textContent =
+          totalLimit > 0 ? `Лимит всех кармашков: ${formatMoney(totalLimit)}` : 'Создайте кармашки для контроля лимитов';
+
+        const pocketsContainer = document.getElementById('overview-pockets-list');
+        if (state.pockets.length === 0) {
+          pocketsContainer.innerHTML = `<p class="text-sm text-slate-400 py-4 text-center">Пока нет ни одного кармашка.</p>`;
+        } else {
+          pocketsContainer.innerHTML = state.pockets.map(p => {
+            const limit = Number(p.limit) || 1;
+            const spent = getPocketMonthSpent(p.id);
+            const left = limit - spent;
+            const pct = Math.min(100, Math.max(0, Math.round((spent / limit) * 100)));
+            const over = spent > limit;
+            const colors = COLOR_MAP[p.color] || COLOR_MAP.blue;
+
+            return `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-sm">
+                  <div class="flex items-center gap-2 font-medium text-slate-800">
+                    <span>${escapeHtml(p.icon)}</span>
+                    <span>${escapeHtml(p.name)}</span>
+                  </div>
+                  <div class="text-xs font-medium ${over ? 'text-rose-600' : 'text-slate-500'}">
+                    ${formatMoney(spent)} из ${formatMoney(limit)}
+                  </div>
+                </div>
+                <div class="w-full h-2.5 bg-blue-50 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all ${over ? 'bg-rose-500' : colors.bar}" style="width: ${pct}%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-slate-400">
+                  <span>${pct}% использовано</span>
+                  <span class="${over ? 'text-rose-600 font-medium' : ''}">
+                    ${over ? 'Превышение на ' + formatMoney(Math.abs(left)) : 'Осталось ' + formatMoney(left)}
+                  </span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const recentContainer = document.getElementById('overview-recent-tx');
+        const sorted = [...state.transactions].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 5);
+
+        if (sorted.length === 0) {
+          recentContainer.innerHTML = `<p class="text-sm text-slate-400 py-4 text-center">Операций пока нет — добавьте первый доход или расход</p>`;
+        } else {
+          recentContainer.innerHTML = sorted.map(t => {
+            const pocket = getPocketById(t.pocketId);
+            const isIncome = t.type === 'income';
+            const icon = isIncome ? '💵' : (pocket ? escapeHtml(pocket.icon) : '💸');
+            const title = escapeHtml(t.note) || (isIncome ? 'Доход' : (pocket ? escapeHtml(pocket.name) : 'Расход'));
+            const origSub = (t.origCurrency && t.origCurrency !== state.currency && t.origAmount)
+              ? `<div class="text-[11px] text-slate-400 text-right">${formatMoney(t.origAmount, t.origCurrency)}</div>`
+              : '';
+
+            return `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center text-base shrink-0">
+                    ${icon}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-medium text-slate-900 truncate">${title}</div>
+                    <div class="text-xs text-slate-400">${formatDate(t.date)}${pocket ? ' · ' + escapeHtml(pocket.name) : ''}</div>
+                  </div>
+                </div>
+                <div class="shrink-0 text-right">
+                  <div class="text-sm font-semibold ${isIncome ? 'text-emerald-600' : 'text-slate-900'}">
+                    ${isIncome ? '+' : '−'}${formatMoney(t.amount)}
+                  </div>
+                  ${origSub}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderPockets() {
+        const grid = document.getElementById('pockets-grid');
+        if (state.pockets.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-white/95 p-10 rounded-2xl border border-dashed border-blue-200 text-center space-y-3">
+              <div class="text-4xl">👛</div>
+              <h3 class="font-semibold text-slate-900">У вас пока нет кармашков</h3>
+              <p class="text-sm text-slate-500 max-w-md mx-auto">Создайте категории расходов, например «Еда» или «Транспорт», и задайте для них месячный лимит.</p>
+              <button type="button" data-action="open-pocket-modal" class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-xl cursor-pointer">Создать первый кармашек</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = state.pockets.map(p => {
+          const limit = Number(p.limit) || 1;
+          const spent = getPocketMonthSpent(p.id);
+          const left = limit - spent;
+          const pct = Math.min(100, Math.max(0, Math.round((spent / limit) * 100)));
+          const over = spent > limit;
+          const colors = COLOR_MAP[p.color] || COLOR_MAP.blue;
+
+          return `
+            <div class="bg-white/95 backdrop-blur-xs p-5 rounded-2xl border border-blue-100 shadow-sm flex flex-col justify-between space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl ${colors.bg} flex items-center justify-center text-xl">
+                    ${escapeHtml(p.icon)}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-900">${escapeHtml(p.name)}</h3>
+                    <p class="text-xs text-slate-400">Лимит: ${formatMoney(limit)} / мес</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="edit-pocket" data-id="${escapeHtml(p.id)}" title="Редактировать" class="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-blue-50 cursor-pointer">
+                    <span class="pointer-events-none">✏️</span>
+                  </button>
+                  <button type="button" data-action="delete-pocket" data-id="${escapeHtml(p.id)}" title="Удалить" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 cursor-pointer">
+                    <span class="pointer-events-none">🗑️</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs text-slate-500">Остаток в кармашке</span>
+                  <span class="text-lg font-bold ${over ? 'text-rose-600' : 'text-slate-900'}">
+                    ${over ? '−' + formatMoney(Math.abs(left)) : formatMoney(left)}
+                  </span>
+                </div>
+                <div class="w-full h-2.5 bg-blue-50 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all ${over ? 'bg-rose-500' : colors.bar}" style="width: ${pct}%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-slate-400">
+                  <span>Потрачено: ${formatMoney(spent)}</span>
+                  <span>${pct}%</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function setTxFilter(type) {
+        currentFilterType = type;
+        ['all', 'expense', 'income'].forEach(t => {
+          const btn = document.getElementById(`filter-${t}`);
+          if (t === type) {
+            btn.classList.add('bg-blue-600', 'text-white', 'shadow-xs');
+            btn.classList.remove('text-slate-600');
+          } else {
+            btn.classList.remove('bg-blue-600', 'text-white', 'shadow-xs');
+            btn.classList.add('text-slate-600');
+          }
+        });
+        renderTransactions();
+      }
+
+      function renderTransactions() {
+        const pocketSelect = document.getElementById('filter-pocket');
+        const selectedPocket = pocketSelect.value;
+        pocketSelect.innerHTML = `<option value="all">Все кармашки</option>` +
+          state.pockets.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.icon)} ${escapeHtml(p.name)}</option>`).join('');
+        if ([...pocketSelect.options].some(o => o.value === selectedPocket)) {
+          pocketSelect.value = selectedPocket;
+        }
+
+        const search = document.getElementById('filter-search').value.trim().toLowerCase();
+        const pocketFilter = pocketSelect.value;
+
+        let filtered = [...state.transactions].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+        if (currentFilterType !== 'all') {
+          filtered = filtered.filter(t => t.type === currentFilterType);
+        }
+        if (pocketFilter !== 'all') {
+          filtered = filtered.filter(t => t.pocketId === pocketFilter);
+        }
+        if (search) {
+          filtered = filtered.filter(t => String(t.note || '').toLowerCase().includes(search));
+        }
+
+        const container = document.getElementById('transactions-list');
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="p-10 text-center text-sm text-slate-400">Операций пока нет</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(t => {
+          const pocket = getPocketById(t.pocketId);
+          const isIncome = t.type === 'income';
+          const icon = isIncome ? '💵' : (pocket ? escapeHtml(pocket.icon) : '💸');
+          const badge = isIncome
+            ? `<span class="px-2 py-0.5 text-xs rounded-md bg-emerald-50 text-emerald-700 font-medium">Доход</span>`
+            : (pocket
+                ? `<span class="px-2 py-0.5 text-xs rounded-md bg-blue-50 text-blue-700 font-medium">${escapeHtml(pocket.name)}</span>`
+                : `<span class="px-2 py-0.5 text-xs rounded-md bg-slate-100 text-slate-500">Без кармашка</span>`);
+
+          const origSub = (t.origCurrency && t.origCurrency !== state.currency && t.origAmount)
+            ? `<div class="text-[11px] text-slate-400">Оплачено: ${formatMoney(t.origAmount, t.origCurrency)}</div>`
+            : '';
+
+          return `
+            <div class="p-4 flex items-center justify-between gap-3 hover:bg-blue-50/40 transition">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-lg shrink-0">
+                  ${icon}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(t.note) || (isIncome ? 'Поступление' : 'Расход')}</span>
+                    ${badge}
+                  </div>
+                  <div class="text-xs text-slate-400 mt-0.5">${formatDate(t.date)}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="text-right">
+                  <div class="text-sm sm:text-base font-bold ${isIncome ? 'text-emerald-600' : 'text-slate-900'}">
+                    ${isIncome ? '+' : '−'}${formatMoney(t.amount)}
+                  </div>
+                  ${origSub}
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="edit-tx" data-id="${escapeHtml(t.id)}" title="Редактировать" class="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-white cursor-pointer">
+                    <span class="pointer-events-none">✏️</span>
+                  </button>
+                  <button type="button" data-action="delete-tx" data-id="${escapeHtml(t.id)}" title="Удалить" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-white cursor-pointer">
+                    <span class="pointer-events-none">🗑️</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // --- УПРАВЛЕНИЕ КАРМАШКАМИ (CRUD) ---
+      function openPocketModal(id = null) {
+        const modal = document.getElementById('pocket-modal');
+        const title = document.getElementById('pocket-modal-title');
+        const limitLabel = document.getElementById('pocket-limit-label');
+        const errEl = document.getElementById('pocket-error');
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+        limitLabel.textContent = `Месячный лимит (${state.currency})`;
+
+        if (id) {
+          const p = getPocketById(id);
+          if (!p) return;
+          title.textContent = 'Редактировать кармашек';
+          document.getElementById('pocket-id').value = p.id;
+          document.getElementById('pocket-name').value = p.name;
+          document.getElementById('pocket-limit').value = p.limit;
+          document.getElementById('pocket-icon').value = p.icon;
+          document.getElementById('pocket-color').value = p.color;
+        } else {
+          title.textContent = 'Новый кармашек';
+          document.getElementById('pocket-id').value = '';
+          document.getElementById('pocket-name').value = '';
+          document.getElementById('pocket-limit').value = '';
+          document.getElementById('pocket-icon').value = '🍔';
+          document.getElementById('pocket-color').value = 'blue';
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closePocketModal() {
+        const modal = document.getElementById('pocket-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function handlePocketSubmit() {
+        const id = document.getElementById('pocket-id').value;
+        const name = document.getElementById('pocket-name').value.trim();
+        const limit = parseFloat(document.getElementById('pocket-limit').value);
+        const icon = document.getElementById('pocket-icon').value;
+        const color = document.getElementById('pocket-color').value;
+        const errEl = document.getElementById('pocket-error');
+
+        if (!name) {
+          errEl.textContent = 'Укажите название кармашка.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (isNaN(limit) || limit <= 0) {
+          errEl.textContent = 'Введите корректный лимит больше 0.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        errEl.classList.add('hidden');
+
+        if (id) {
+          const idx = state.pockets.findIndex(p => p.id === id);
+          if (idx !== -1) {
+            state.pockets[idx] = { ...state.pockets[idx], name, limit, icon, color };
+          }
+        } else {
+          state.pockets.push({
+            id: 'p_' + Date.now(),
+            name,
+            limit,
+            icon,
+            color
+          });
+        }
+
+        saveState();
+        closePocketModal();
+        renderAll();
+      }
+
+      function confirmDeletePocket(id) {
+        const p = getPocketById(id);
+        const label = p ? `«${p.name}»` : 'этот кармашек';
+        askConfirm(`Удалить кармашек ${label}? Операции останутся в истории без категории.`, () => {
+          state.pockets = state.pockets.filter(item => item.id !== id);
+          state.transactions = state.transactions.map(t => t.pocketId === id ? { ...t, pocketId: '' } : t);
+          saveState();
+          renderAll();
+        });
+      }
+
+      // --- УПРАВЛЕНИЕ ОПЕРАЦИЯМИ (CRUD) ---
+      function setTxFormType(type) {
+        document.getElementById('tx-type').value = type;
+        const expBtn = document.getElementById('tx-type-expense');
+        const incBtn = document.getElementById('tx-type-income');
+        const pocketWrapper = document.getElementById('tx-pocket-wrapper');
+
+        if (type === 'expense') {
+          expBtn.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-rose-600 shadow-xs transition cursor-pointer';
+          incBtn.className = 'py-2 text-sm font-semibold rounded-lg text-slate-600 transition cursor-pointer';
+          pocketWrapper.classList.remove('hidden');
+        } else {
+          incBtn.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-emerald-600 shadow-xs transition cursor-pointer';
+          expBtn.className = 'py-2 text-sm font-semibold rounded-lg text-slate-600 transition cursor-pointer';
+          pocketWrapper.classList.add('hidden');
+        }
+        updateTxConvertedPreview();
+      }
+
+      function setTxFormCurrency(curr) {
+        document.getElementById('tx-currency').value = curr;
+        const badge = document.getElementById('tx-amount-curr-badge');
+        if (badge) badge.textContent = curr;
+
+        document.querySelectorAll('.tx-curr-pill').forEach(btn => {
+          const active = btn.dataset.curr === curr;
+          if (active) {
+            btn.classList.add('bg-blue-600', 'text-white', 'shadow-2xs');
+            btn.classList.remove('text-slate-600', 'hover:text-slate-900');
+          } else {
+            btn.classList.remove('bg-blue-600', 'text-white', 'shadow-2xs');
+            btn.classList.add('text-slate-600', 'hover:text-slate-900');
+          }
+        });
+
+        updateTxConvertedPreview();
+      }
+
+      function updateTxConvertedPreview() {
+        const rawAmount = parseFloat(document.getElementById('tx-amount').value);
+        const txCurr = document.getElementById('tx-currency').value;
+        const txType = document.getElementById('tx-type').value;
+        const boxEl = document.getElementById('tx-converted-box');
+        const previewEl = document.getElementById('tx-converted-preview');
+        const rateEl = document.getElementById('tx-converted-rate');
+
+        if (txCurr === state.currency) {
+          boxEl.classList.add('hidden');
+          return;
+        }
+
+        const unitRate = convertAmount(1, txCurr, state.currency);
+        rateEl.textContent = `Курс: 1 ${txCurr} = ${unitRate.toFixed(4)} ${state.currency} (${state.ratesSource})`;
+
+        if (!rawAmount || rawAmount <= 0) {
+          previewEl.textContent = `Введите сумму в ${txCurr} для пересчёта в ${state.currency}`;
+        } else {
+          const converted = roundMoney(convertAmount(rawAmount, txCurr, state.currency));
+          const actionLabel = txType === 'income' ? 'Зачислится в бюджет' : 'Спишется из бюджета';
+          previewEl.textContent = `${actionLabel}: ${formatMoney(converted, state.currency)}`;
+        }
+        boxEl.classList.remove('hidden');
+      }
+
+      function openTxModal(id = null) {
+        const modal = document.getElementById('tx-modal');
+        const title = document.getElementById('tx-modal-title');
+        const errEl = document.getElementById('tx-error');
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+
+        const pocketSelect = document.getElementById('tx-pocket');
+        pocketSelect.innerHTML = state.pockets.length > 0
+          ? state.pockets.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.icon)} ${escapeHtml(p.name)}</option>`).join('') + `<option value="">Без кармашка</option>`
+          : `<option value="">Без кармашка</option>`;
+
+        if (id) {
+          const tx = state.transactions.find(t => t.id === id);
+          if (!tx) return;
+          title.textContent = 'Редактировать операцию';
+          document.getElementById('tx-id').value = tx.id;
+          setTxFormType(tx.type);
+          if (tx.origCurrency && tx.origAmount) {
+            setTxFormCurrency(tx.origCurrency);
+            document.getElementById('tx-amount').value = tx.origAmount;
+          } else {
+            setTxFormCurrency(state.currency);
+            document.getElementById('tx-amount').value = tx.amount;
+          }
+          document.getElementById('tx-date').value = tx.date;
+          document.getElementById('tx-pocket').value = tx.pocketId || '';
+          document.getElementById('tx-note').value = tx.note || '';
+        } else {
+          title.textContent = 'Новая операция';
+          document.getElementById('tx-id').value = '';
+          setTxFormType('expense');
+          setTxFormCurrency(state.currency);
+          document.getElementById('tx-amount').value = '';
+          document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10);
+          document.getElementById('tx-note').value = '';
+        }
+
+        updateTxConvertedPreview();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeTxModal() {
+        const modal = document.getElementById('tx-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function handleTxSubmit() {
+        const id = document.getElementById('tx-id').value;
+        const type = document.getElementById('tx-type').value;
+        const rawAmount = parseFloat(document.getElementById('tx-amount').value);
+        const txCurr = document.getElementById('tx-currency').value;
+        const date = document.getElementById('tx-date').value;
+        const pocketId = type === 'expense' ? document.getElementById('tx-pocket').value : '';
+        const note = document.getElementById('tx-note').value.trim();
+        const errEl = document.getElementById('tx-error');
+
+        if (isNaN(rawAmount) || rawAmount <= 0) {
+          errEl.textContent = 'Введите корректную сумму больше 0.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!date) {
+          errEl.textContent = 'Выберите дату операции.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        errEl.classList.add('hidden');
+
+        // Переводим в основную валюту бюджета, если операция совершена в другой валюте
+        const finalAmount = txCurr !== state.currency
+          ? roundMoney(convertAmount(rawAmount, txCurr, state.currency))
+          : roundMoney(rawAmount);
+
+        const txData = {
+          type,
+          amount: finalAmount,
+          origAmount: txCurr !== state.currency ? roundMoney(rawAmount) : null,
+          origCurrency: txCurr !== state.currency ? txCurr : null,
+          date,
+          pocketId,
+          note
+        };
+
+        if (id) {
+          const idx = state.transactions.findIndex(t => t.id === id);
+          if (idx !== -1) {
+            state.transactions[idx] = { ...state.transactions[idx], ...txData };
+          }
+        } else {
+          state.transactions.push({
+            id: 't_' + Date.now(),
+            ...txData
+          });
+        }
+
+        saveState();
+        closeTxModal();
+        renderAll();
+      }
+
+      function confirmDeleteTx(id) {
+        askConfirm('Удалить эту операцию?', () => {
+          state.transactions = state.transactions.filter(t => t.id !== id);
+          saveState();
+          renderAll();
+        });
+      }
+
+      // --- НАСТРОЙКИ ---
+      function resetDemoData() {
+        const preservedRates = { ...state.ratesToBYN };
+        const preservedUpdated = state.ratesUpdatedAt;
+        const preservedSource = state.ratesSource;
+        const demo = getDemoState();
+        demo.ratesToBYN = preservedRates;
+        demo.ratesUpdatedAt = preservedUpdated;
+        demo.ratesSource = preservedSource;
+        saveState(demo);
+        renderAll();
+      }
+
+      function clearAllData() {
+        saveState({
+          ...state,
+          pockets: [],
+          transactions: []
+        });
+        renderAll();
+      }
+
+      // --- ЕДИНОЕ ДЕЛЕГИРОВАНИЕ СОБЫТИЙ ---
+      function setupGlobalListeners() {
+        document.addEventListener('click', (e) => {
+          if (e.target.id === 'pocket-modal') {
+            closePocketModal();
+            return;
+          }
+          if (e.target.id === 'tx-modal') {
+            closeTxModal();
+            return;
+          }
+          if (e.target.id === 'confirm-modal') {
+            closeConfirm();
+            return;
+          }
+          if (e.target.id === 'converter-modal') {
+            closeConverterModal();
+            return;
+          }
+
+          // Переключение на отдельную страницу
+          const pageBtn = e.target.closest('[data-page]');
+          if (pageBtn) {
+            e.preventDefault();
+            switchPage(pageBtn.dataset.page);
+            return;
+          }
+
+          // Все действия кнопок
+          const actionBtn = e.target.closest('[data-action]');
+          if (!actionBtn) return;
+
+          e.preventDefault();
+          const action = actionBtn.dataset.action;
+          const id = actionBtn.dataset.id || null;
+
+          switch (action) {
+            case 'open-pocket-modal':
+              openPocketModal();
+              break;
+            case 'edit-pocket':
+              openPocketModal(id);
+              break;
+            case 'delete-pocket':
+              confirmDeletePocket(id);
+              break;
+            case 'close-pocket-modal':
+              closePocketModal();
+              break;
+            case 'save-pocket':
+              handlePocketSubmit();
+              break;
+            case 'open-tx-modal':
+              openTxModal();
+              break;
+            case 'edit-tx':
+              openTxModal(id);
+              break;
+            case 'delete-tx':
+              confirmDeleteTx(id);
+              break;
+            case 'close-tx-modal':
+              closeTxModal();
+              break;
+            case 'save-tx':
+              handleTxSubmit();
+              break;
+            case 'set-tx-type':
+              setTxFormType(actionBtn.dataset.type);
+              break;
+            case 'set-tx-currency':
+              setTxFormCurrency(actionBtn.dataset.curr);
+              break;
+            case 'set-tx-filter':
+              setTxFilter(actionBtn.dataset.filter);
+              break;
+            case 'open-converter-modal':
+              openConverterModal();
+              break;
+            case 'close-converter-modal':
+              closeConverterModal();
+              break;
+            case 'swap-modal-conv':
+              swapModalConverter();
+              break;
+            case 'refresh-rates':
+              fetchLiveRates(false);
+              break;
+            case 'save-manual-rates':
+              saveManualRates();
+              break;
+            case 'reset-demo':
+              askConfirm('Загрузить демонстрационные данные? Текущие записи будут заменены.', resetDemoData);
+              break;
+            case 'clear-all':
+              askConfirm('Удалить все кармашки и операции без возможности восстановления?', clearAllData);
+              break;
+            case 'close-confirm':
+              closeConfirm();
+              break;
+            case 'confirm-ok':
+              if (typeof pendingConfirmAction === 'function') {
+                pendingConfirmAction();
+              }
+              closeConfirm();
+              break;
+          }
+        });
+
+        document.addEventListener('change', (e) => {
+          if (e.target.id === 'filter-pocket') {
+            renderTransactions();
+          } else if (e.target.id === 'settings-currency') {
+            changeCurrency(e.target.value);
+          } else if (e.target.id === 'tx-currency') {
+            updateTxConvertedPreview();
+          } else if (e.target.id === 'conv-from' || e.target.id === 'conv-to') {
+            updateSettingsConverter();
+          } else if (e.target.id === 'modal-conv-from' || e.target.id === 'modal-conv-to') {
+            updateModalConverter();
+          }
+        });
+
+        document.addEventListener('input', (e) => {
+          if (e.target.id === 'filter-search') {
+            renderTransactions();
+          } else if (e.target.id === 'tx-amount') {
+            updateTxConvertedPreview();
+          } else if (e.target.id === 'conv-amount') {
+            updateSettingsConverter();
+          } else if (e.target.id === 'modal-conv-amount') {
+            updateModalConverter();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closePocketModal();
+            closeTxModal();
+            closeConfirm();
+            closeConverterModal();
+          }
+        });
+
+        window.addEventListener('hashchange', () => {
+          const hashPage = window.location.hash.replace('#', '');
+          if (VALID_PAGES.includes(hashPage) && hashPage !== currentPage) {
+            switchPage(hashPage, false);
+          }
+        });
+      }
+
+      // --- ИНИЦИАЛИЗАЦИЯ ---
+      function initApp() {
+        state = loadState();
+        setupGlobalListeners();
+        const initialHash = window.location.hash.replace('#', '');
+        switchPage(VALID_PAGES.includes(initialHash) ? initialHash : 'overview');
+        fetchLiveRates(true);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
