@@ -26,9 +26,8 @@ jobs:
 
       - name: Install dependencies and add Android platform
         run: |
+          rm -rf android
           npm install
-          mkdir -p android/app/src/main/assets
-          echo "[]" > android/app/src/main/assets/capacitor.plugins.json
           npx cap add android
 
       - name: Build Debug APK
@@ -42,3 +41,4 @@ jobs:
         with:
           name: karmashki-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
