@@ -28,7 +28,9 @@ jobs:
         run: |
           rm -rf android
           npm install
-          npx cap add android
+          npx cap add android || true
+          mkdir -p android/app/src/main/assets
+          npx cap sync android
 
       - name: Build Debug APK
         run: |
@@ -41,4 +43,3 @@ jobs:
         with:
           name: karmashki-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
