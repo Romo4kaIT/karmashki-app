@@ -27,6 +27,8 @@ jobs:
       - name: Install dependencies and add Android platform
         run: |
           npm install
+          mkdir -p android/app/src/main/assets
+          echo "[]" > android/app/src/main/assets/capacitor.plugins.json
           npx cap add android
 
       - name: Build Debug APK
