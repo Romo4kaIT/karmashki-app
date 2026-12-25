@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "Кармашки — Учёт личных финансов",
   "dependencies": {
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/core": "^6.0.0"
+    "@capacitor/android": "6.1.2",
+    "@capacitor/core": "6.1.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.0.0"
+    "@capacitor/cli": "6.1.2"
   }
 }
